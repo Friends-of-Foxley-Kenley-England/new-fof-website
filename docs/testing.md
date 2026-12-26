@@ -1,7 +1,7 @@
 # Testing Guide
 
 This project uses Jest and React Testing Library to test Gatsby React components.
-Storybook 10 also runs component stories in Chromium using its Vitest addon.
+Storybook 11 also runs component stories in Chromium using its Vitest addon.
 
 ## Storybook Tests
 
@@ -36,7 +36,7 @@ You can also run tests from Storybook's testing widget.
   no manual `setProjectAnnotations` setup file is needed.
 - `.storybook/preview.js` shares styles, backgrounds, viewport settings, and
   accessibility checks between the UI and browser tests.
-- Site metadata uses Storybook 10's `sb.mock` with
+- Site metadata uses Storybook's `sb.mock` with
   `src/hooks/__mocks__/use-site-metadata.js`. Gatsby and Gatsby Image retain
   lightweight Vite aliases to avoid loading Gatsby's server runtime.
 - Import interaction helpers such as `expect` and `fn` from `storybook/test`.
@@ -45,6 +45,11 @@ You can also run tests from Storybook's testing widget.
   test results but do not fail the run. Rendering and interaction failures do.
 - Map stories need `GATSBY_MAPLIBRE_API_KEY` to display the live map. Without
   it, the map component intentionally renders nothing.
+- Storybook 11 generates component documentation on the server using the
+  project's TypeScript dependency. JavaScript components can provide JSDoc
+  types; `propTypes` alone no longer supplies generated prop documentation.
+- The Code panel is enabled by default. `yarn storybook` no longer opens a
+  browser automatically; use `yarn storybook --open` to opt in.
 
 ## Running Tests
 

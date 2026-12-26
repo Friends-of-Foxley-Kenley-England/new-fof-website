@@ -41,9 +41,6 @@ const preview = {
         },
       },
     },
-    docs: {
-      codePanel: true,
-    },
     viewport: {
       options: INITIAL_VIEWPORTS,
     },
