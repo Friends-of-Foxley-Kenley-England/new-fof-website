@@ -131,6 +131,11 @@ Deployment triggers:
 - **Web Vitals**: Optional performance monitoring via Reshepe
 - **Social**: Facebook page integration
 
+## Commit Messages
+
+- Do not use Conventional Commits or prefixes such as `feat:`, `fix:`, or `chore:`.
+- Use concise, descriptive, plain-language commit subjects, for example: `Resolve project Yarn peer dependency warnings`.
+
 ## Development Notes
 
 - Uses checked-in Yarn 4.19.0; CI invokes it directly without Corepack
