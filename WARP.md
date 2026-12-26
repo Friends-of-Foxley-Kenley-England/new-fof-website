@@ -52,7 +52,7 @@ yarn find-unused-deps
 ### Development Tools
 
 - GraphQL playground: `http://localhost:8000/___graphql`
-- Node version specified in `.nvmrc` (v18.x)
+- Node version specified in `.nvmrc` (v24.21.0); Gatsby currently excludes Node 26
 
 ## Architecture Overview
 

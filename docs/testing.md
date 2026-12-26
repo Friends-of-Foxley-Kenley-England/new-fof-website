@@ -6,8 +6,8 @@ Storybook 10 also runs component stories in Chromium using its Vitest addon.
 ## Storybook Tests
 
 Use the Node version in `.nvmrc` (`nvm use`) and install dependencies with
-`yarn install`. Storybook 10 requires Node 20.19+ or 22.12+; this project uses
-Node 22.
+`yarn install`. This project uses Node 24.21.0. Gatsby currently requires Node
+`>=18.0.0 <26`, so Node 26 is not yet a supported project runtime.
 
 ```bash
 # Install the browser binary once (and again after Playwright upgrades)

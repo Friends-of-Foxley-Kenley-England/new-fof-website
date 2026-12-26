@@ -38,7 +38,7 @@
   },
   "packageManager": "yarn@3.2.0",
   "engines": {
-    "node": "22.x"
+    "node": "24.x"
   },
   "dependencies": {
     "dotenv": "17.4.2",
