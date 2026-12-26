@@ -1,7 +1,8 @@
+import preview from "../../../.storybook/preview.js";
 import { expect } from "storybook/test";
 import SiteHeader from "./site-header";
 
-export default {
+const meta = preview.meta({
   title: "Components/SiteHeader",
   component: SiteHeader,
   parameters: {
@@ -27,16 +28,16 @@ export default {
       { name: "Contact", link: "/contact" },
     ],
   },
-};
+});
 
-export const Default = {
+export const Default = meta.story({
   globals: {
     viewport: { value: "ipad12p", isRotated: false },
   },
-};
+});
 
 /** View the story in canvas (select the story in the left panel).  It doesn't render correctly in docs view */
-export const SmallerScreens = {
+export const SmallerScreens = meta.story({
   globals: {
     // 👇 Override viewport for this story
     viewport: { value: "iphone5", isRotated: false },
@@ -55,4 +56,4 @@ export const SmallerScreens = {
     await expect(menu).not.toBeChecked();
     await expect(homeLink).not.toBeVisible();
   },
-};
+});

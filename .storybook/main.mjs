@@ -1,9 +1,9 @@
 import { fileURLToPath } from "node:url";
+import { defineMain } from "@storybook/react-vite/node";
 
 const gatsbyMock = fileURLToPath(new URL("./gatsby-mock.jsx", import.meta.url));
 
-/** @type { import('@storybook/react-vite').StorybookConfig } */
-const config = {
+export default defineMain({
   stories: ["../src/components/**/*.stories.@(js|jsx|ts|tsx)"],
   addons: [
     "@storybook/addon-docs",
@@ -48,5 +48,4 @@ const config = {
       },
     };
   },
-};
-export default config;
+});

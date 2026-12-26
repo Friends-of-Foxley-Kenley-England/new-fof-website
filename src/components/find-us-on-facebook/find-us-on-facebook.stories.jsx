@@ -1,7 +1,8 @@
+import preview from "../../../.storybook/preview.js";
 import FindUsOnFacebook from "./find-us-on-facebook";
 import "../../style.variables.css";
 
-export default {
+const meta = preview.meta({
   title: "Components/FindUsOnFacebook",
   component: FindUsOnFacebook,
   parameters: {
@@ -14,15 +15,15 @@ export default {
       description: "Use white version of Facebook logo",
     },
   },
-};
+});
 
-export const Default = {
+export const Default = meta.story({
   args: {
     useWhiteGraphic: false,
   },
-};
+});
 
-export const WhiteGraphic = {
+export const WhiteGraphic = meta.story({
   args: {
     useWhiteGraphic: true,
   },
@@ -38,4 +39,4 @@ export const WhiteGraphic = {
       <FindUsOnFacebook {...args} />
     </div>
   ),
-};
+});

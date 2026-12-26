@@ -1,6 +1,7 @@
+import preview from "../../../.storybook/preview.js";
 import Seo from "./seo";
 
-export default {
+const meta = preview.meta({
   title: "Components/SEO",
   component: Seo,
   parameters: {
@@ -31,9 +32,9 @@ export default {
       description: "Add noindex meta tag",
     },
   },
-};
+});
 
-export const Default = {
+export const Default = meta.story({
   args: {},
   render: args => (
     <div>
@@ -44,4 +45,4 @@ export const Default = {
       </p>
     </div>
   ),
-};
+});

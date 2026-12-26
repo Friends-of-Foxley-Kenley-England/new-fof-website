@@ -1,6 +1,7 @@
+import preview from "../../../.storybook/preview.js";
 import ExternalLink from "./external-link";
 
-export default {
+const meta = preview.meta({
   title: "Components/ExternalLink",
   component: ExternalLink,
   parameters: {
@@ -21,11 +22,11 @@ export default {
       description: "Link content",
     },
   },
-};
+});
 
-export const Default = {
+export const Default = meta.story({
   args: {
     href: "https://example.com",
     children: "Visit Example",
   },
-};
+});

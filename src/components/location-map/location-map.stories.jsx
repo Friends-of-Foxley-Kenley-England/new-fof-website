@@ -1,3 +1,4 @@
+import preview from "../../../.storybook/preview.js";
 import LocationMap from "./location-map";
 import {
   centreOfFoxleyWood,
@@ -8,7 +9,7 @@ const meetingPointOne = locationMappings[0];
 const meetingPointTwo = locationMappings[1];
 const meetingPointThree = locationMappings[2];
 
-export default {
+const meta = preview.meta({
   title: "Components/LocationMap",
   component: LocationMap,
   tags: ["autodocs"],
@@ -45,36 +46,36 @@ export default {
     maxZoom: 20,
     zoom: 16,
   },
-};
+});
 
-export const Default = {
+export const Default = meta.story({
   args: {
     zoom: 16,
   },
-};
+});
 
-export const CustomPinColour = {
+export const CustomPinColour = meta.story({
   args: {
     pinColour: "#2563eb",
   },
-};
+});
 
-export const ZoomedIn = {
+export const ZoomedIn = meta.story({
   args: {
     zoom: 15,
     minZoom: 12,
     maxZoom: 18,
   },
-};
+});
 
-export const CentreOfFoxleyWood = {
+export const CentreOfFoxleyWood = meta.story({
   args: {
     markerLatitude: centreOfFoxleyWood.latitude,
     markerLongitude: centreOfFoxleyWood.longitude,
   },
-};
+});
 
-export const MeetingPointOne = {
+export const MeetingPointOne = meta.story({
   args: {
     markerLatitude: meetingPointOne.latitude,
     markerLongitude: meetingPointOne.longitude,
@@ -88,9 +89,9 @@ export const MeetingPointOne = {
       </div>
     ),
   ],
-};
+});
 
-export const MeetingPointTwo = {
+export const MeetingPointTwo = meta.story({
   args: {
     markerLatitude: meetingPointTwo.latitude,
     markerLongitude: meetingPointTwo.longitude,
@@ -104,9 +105,9 @@ export const MeetingPointTwo = {
       </div>
     ),
   ],
-};
+});
 
-export const MeetingPointThree = {
+export const MeetingPointThree = meta.story({
   args: {
     markerLatitude: meetingPointThree.latitude,
     markerLongitude: meetingPointThree.longitude,
@@ -121,4 +122,4 @@ export const MeetingPointThree = {
       </div>
     ),
   ],
-};
+});

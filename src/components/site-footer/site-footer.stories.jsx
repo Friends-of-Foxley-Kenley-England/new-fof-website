@@ -1,15 +1,16 @@
+import preview from "../../../.storybook/preview.js";
 import SiteFooter from "./site-footer";
 
-export default {
+const meta = preview.meta({
   title: "Components/SiteFooter",
   component: SiteFooter,
   parameters: {
     layout: "fullscreen",
   },
   tags: ["autodocs"],
-};
+});
 
-export const Default = {
+export const Default = meta.story({
   args: {},
   render: args => (
     <div
@@ -33,4 +34,4 @@ export const Default = {
       <SiteFooter {...args} />
     </div>
   ),
-};
+});

@@ -1,6 +1,7 @@
+import preview from "../../../.storybook/preview.js";
 import Layout from "./layout";
 
-export default {
+const meta = preview.meta({
   title: "Components/Layout",
   component: Layout,
   parameters: {
@@ -32,31 +33,27 @@ export default {
     ),
     showHeroSection: false,
   },
-};
+});
 
-export const Default = {};
+export const Default = meta.story({});
 
-export const WithHeroImage = {
+export const WithHeroImage = meta.story({
   args: {
     showHeroSection: true,
   },
-};
+});
 
 /** View the story in canvas (select the story in the left panel).  It doesn't render correctly in docs view */
-export const SmallerScreenLayout = {
+export const SmallerScreenLayout = meta.story({
   globals: {
     // 👇 Override viewport for this story
     viewport: { value: "iphone5", isRotated: false },
   },
-};
+});
 
 /** View the story in canvas (select the story in the left panel).  It doesn't render correctly in docs view */
-export const SmallerScreenLayoutWithHeroImage = {
+export const SmallerScreenLayoutWithHeroImage = SmallerScreenLayout.extend({
   args: {
     showHeroSection: true,
   },
-  globals: {
-    // 👇 Override viewport for this story
-    viewport: { value: "iphone5", isRotated: false },
-  },
-};
+});

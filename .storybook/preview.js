@@ -12,12 +12,15 @@ import "prismjs/themes/prism.css";
 
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 import { sb } from "storybook/test";
+import { definePreview } from "@storybook/react-vite";
+import addonDocs from "@storybook/addon-docs";
+import addonA11y from "@storybook/addon-a11y";
 
 // Use the colocated mock for deterministic metadata in stories and browser tests.
 sb.mock(import("../src/hooks/use-site-metadata.js"));
 
-/** @type { import('@storybook/react-vite').Preview } */
-const preview = {
+export default definePreview({
+  addons: [addonDocs(), addonA11y()],
   initialGlobals: {
     backgrounds: { value: "light" },
     viewport: { value: "ipad", isRotated: false },
@@ -51,6 +54,4 @@ const preview = {
       test: "todo",
     },
   },
-};
-
-export default preview;
+});
