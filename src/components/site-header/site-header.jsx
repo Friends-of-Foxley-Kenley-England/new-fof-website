@@ -7,6 +7,22 @@ const isActive = ({ isCurrent }) => {
   return isCurrent ? { className: style.isOnThisPage } : {};
 };
 
+/**
+ * @typedef {object} NavigationLink
+ * @property {string} name - Visible text for the navigation link.
+ * @property {string} link - Site-relative destination URL.
+ */
+
+/**
+ * @typedef {object} SiteHeaderProps
+ * @property {string} [siteTitle] - Site title displayed beside the mobile menu.
+ * @property {NavigationLink[]} menuLinks - Links displayed in the navigation menu.
+ */
+
+/**
+ * Responsive site navigation with a collapsible menu on smaller screens.
+ * @param {SiteHeaderProps} props
+ */
 const SiteHeader = ({ siteTitle, menuLinks }) => (
   <header>
     <nav id="navbar" className={style.navigationBar}>

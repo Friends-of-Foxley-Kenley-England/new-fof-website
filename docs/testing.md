@@ -58,6 +58,32 @@ You can also run tests from Storybook's testing widget.
 - The Code panel is enabled by default. `yarn storybook` no longer opens a
   browser automatically; use `yarn storybook --open` to opt in.
 
+## Headless Component Documentation
+
+Storybook 11 can list components and show their prop documentation and story
+examples without starting a development server or browser:
+
+```bash
+# List documented components
+yarn storybook:docs
+
+# Include story IDs, useful when selecting a story for testing or review
+yarn storybook:docs --withStoryIds
+
+# Inspect a component using an ID from the list
+yarn storybook:docs:show --id components-siteheader
+yarn storybook:docs:show --id components-locationmap
+
+# Return machine-readable documentation
+yarn storybook:docs:show --id components-siteheader --json
+```
+
+These commands read the same server-side docgen metadata used by Storybook's
+Controls and docs pages. The header and map components use JSDoc prop types so
+their descriptions, required props, and types are available to both developers
+and automation. When adding JavaScript components, document their props with
+JSDoc rather than relying solely on `propTypes`.
+
 ## Running Tests
 
 ```bash
