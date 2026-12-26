@@ -4,7 +4,7 @@ import { playwright } from "@vitest/browser-playwright";
 
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 
-// More info at: https://storybook.js.org/docs/10/writing-tests/integrations/vitest-addon
+// More info at: https://storybook.js.org/docs/11/writing-tests/integrations/vitest-addon
 export default defineConfig({
   test: {
     projects: [
@@ -14,7 +14,7 @@ export default defineConfig({
           // The plugin will run tests for the stories defined in your Storybook config
           storybookTest({
             configDir: path.join(import.meta.dirname, ".storybook"),
-            storybookScript: "yarn storybook --no-open",
+            storybookScript: "yarn storybook",
           }),
         ],
         test: {
