@@ -40,9 +40,4 @@ export const SmallerScreens = {
     // 👇 Override viewport for this story
     viewport: { value: "iphone5", isRotated: false },
   },
-  parameters: {
-    viewport: {
-      defaultViewport: "iphone5",
-    },
-  },
 };

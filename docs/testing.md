@@ -1,6 +1,50 @@
 # Testing Guide
 
 This project uses Jest and React Testing Library to test Gatsby React components.
+Storybook 10 also runs component stories in Chromium using its Vitest addon.
+
+## Storybook Tests
+
+Use the Node version in `.nvmrc` (`nvm use`) and install dependencies with
+`yarn install`. Storybook 10 requires Node 20.19+ or 22.12+; this project uses
+Node 22.
+
+```bash
+# Install the browser binary once (and again after Playwright upgrades)
+yarn playwright install chromium
+
+# Run all stories as browser tests without starting Storybook
+yarn storybook:test
+
+# Watch stories for changes
+yarn storybook:test:watch
+
+# Include coverage
+yarn storybook:test --coverage
+
+# Start the interactive UI or build the static site
+yarn storybook
+yarn storybook:build
+```
+
+The test scripts are separate from `yarn test`, which continues to run Jest.
+You can also run tests from Storybook's testing widget.
+
+- `.storybook/main.mjs` and `vitest.config.mjs` use ESM without changing
+  Gatsby's CommonJS configuration.
+- Storybook's Vitest plugin automatically applies preview and addon annotations;
+  no manual `setProjectAnnotations` setup file is needed.
+- `.storybook/preview.js` shares styles, backgrounds, viewport settings, and
+  accessibility checks between the UI and browser tests.
+- Site metadata uses Storybook 10's `sb.mock` with
+  `src/hooks/__mocks__/use-site-metadata.js`. Gatsby and Gatsby Image retain
+  lightweight Vite aliases to avoid loading Gatsby's server runtime.
+- Import interaction helpers such as `expect` and `fn` from `storybook/test`.
+  Define explicit `fn()` callback args when a story needs action spies.
+- Accessibility violations currently use `a11y.test: "todo"`: they appear in
+  test results but do not fail the run. Rendering and interaction failures do.
+- Map stories need `GATSBY_MAPLIBRE_API_KEY` to display the live map. Without
+  it, the map component intentionally renders nothing.
 
 ## Running Tests
 

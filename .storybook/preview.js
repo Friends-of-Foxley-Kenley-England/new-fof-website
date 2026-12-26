@@ -11,10 +11,15 @@ import "../src/style.css";
 import "prismjs/themes/prism.css";
 
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
+import { sb } from "storybook/test";
+
+// Use the colocated mock for deterministic metadata in stories and browser tests.
+sb.mock(import("../src/hooks/use-site-metadata.js"));
 
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
   initialGlobals: {
+    backgrounds: { value: "light" },
     viewport: { value: "ipad", isRotated: false },
   },
   parameters: {
@@ -24,21 +29,17 @@ const preview = {
         date: /Date$/i,
       },
     },
-    actions: {
-      argTypesRegex: "^on[A-Z].*",
-    },
     backgrounds: {
-      default: "light",
-      values: [
-        {
+      options: {
+        light: {
           name: "light",
           value: "#ffffff",
         },
-        {
+        dark: {
           name: "dark",
           value: "#333333",
         },
-      ],
+      },
     },
     docs: {
       codePanel: true,

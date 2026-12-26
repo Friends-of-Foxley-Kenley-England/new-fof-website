@@ -48,11 +48,6 @@ export const SmallerScreenLayout = {
     // 👇 Override viewport for this story
     viewport: { value: "iphone5", isRotated: false },
   },
-  parameters: {
-    viewport: {
-      defaultViewport: "iphone5",
-    },
-  },
 };
 
 /** View the story in canvas (select the story in the left panel).  It doesn't render correctly in docs view */
@@ -63,10 +58,5 @@ export const SmallerScreenLayoutWithHeroImage = {
   globals: {
     // 👇 Override viewport for this story
     viewport: { value: "iphone5", isRotated: false },
-  },
-  parameters: {
-    viewport: {
-      defaultViewport: "iphone5",
-    },
   },
 };
