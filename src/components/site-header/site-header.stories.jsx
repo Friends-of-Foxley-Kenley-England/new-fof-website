@@ -1,3 +1,4 @@
+import { expect } from "storybook/test";
 import SiteHeader from "./site-header";
 
 export default {
@@ -39,5 +40,19 @@ export const SmallerScreens = {
   globals: {
     // 👇 Override viewport for this story
     viewport: { value: "iphone5", isRotated: false },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const menu = canvas.getByRole("checkbox", { hidden: true });
+    const toggle = canvas.getByText("☰", { selector: "label" });
+    const homeLink = canvas.getByText("Home", { selector: "a" });
+
+    await expect(menu).not.toBeChecked();
+    await expect(homeLink).not.toBeVisible();
+    await userEvent.click(toggle);
+    await expect(menu).toBeChecked();
+    await expect(homeLink).toBeVisible();
+    await userEvent.click(toggle);
+    await expect(menu).not.toBeChecked();
+    await expect(homeLink).not.toBeVisible();
   },
 };
