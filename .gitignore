@@ -71,7 +71,7 @@ yarn-error.log
 .firebase
 
 
-# yarn 3 - for offline/zero-install and PnP
+# Yarn - for offline/zero-install and PnP
 .yarn/*
 !.yarn/cache
 !.yarn/patches

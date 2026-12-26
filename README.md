@@ -21,7 +21,7 @@ For user-friendly guides on how to manage workdays etc, go to the wiki: <https:/
   - Install VSCode extension to run it for you automatically: <https://marketplace.visualstudio.com/items?itemName=zqy233.vscode-nvmrc> OR update your bach/zsh/other profile file to add the command
 - Use the bundled Corepack with Node 24: `corepack enable`, then use Yarn.
   - Without Corepack, run the checked-in Yarn directly:
-    `node .yarn/releases/yarn-3.2.0.cjs install --immutable`.
+    `node .yarn/releases/yarn-4.19.0.cjs install --immutable`.
   - See <https://yarnpkg.com/getting-started/install>.
 
 ### Node 26 compatibility
@@ -31,9 +31,11 @@ Gatsby CLI 5.16.1, and the current Gatsby plugins declare a Node engine range
 of `>=18.0.0 <26`. Upgrade those packages to releases that explicitly support
 Node 26 before changing `.nvmrc` and `engines.node` to 26.
 
-Node 26 also no longer bundles Corepack. A future upgrade must provision
-Corepack/Yarn before any `actions/setup-node` step that uses `cache: "yarn"`,
-or invoke the checked-in Yarn executable directly and adjust CI caching.
+Node 26 also no longer bundles Corepack. CI invokes the checked-in Yarn 4.19.0
+executable directly, without requiring Corepack or a global Yarn installation.
+The dependency cache remains tracked in `.yarn/cache`, so `actions/setup-node`
+does not need Yarn caching. Compatible existing cache archives are retained
+using `cacheMigrationMode: required-only` and the previous compression setting.
 Reinstall dependencies and validate Gatsby's native Sharp/LMDB dependencies,
 the production build, Jest, and Storybook on the new runtime before deployment.
 

@@ -133,7 +133,7 @@ Deployment triggers:
 
 ## Development Notes
 
-- Uses Yarn 3.x with corepack
+- Uses checked-in Yarn 4.19.0; CI invokes it directly without Corepack
 - Prettier configuration for consistent formatting
 - CSS modules for component-specific styles
 - GraphQL queries for static metadata and Contentful content
