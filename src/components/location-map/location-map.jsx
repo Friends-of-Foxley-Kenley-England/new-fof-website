@@ -9,6 +9,21 @@ import {
 import { centreOfFoxleyWood } from "../../helpers/parse-meeting-point";
 import * as style from "./location-map.module.css";
 
+/**
+ * @typedef {object} LocationMapProps
+ * @property {string} [pinColour="red"] - CSS colour of the meeting-point marker.
+ * @property {number} [markerLatitude] - Marker latitude in decimal degrees; defaults to Foxley Wood's centre.
+ * @property {number} [markerLongitude] - Marker longitude in decimal degrees; defaults to Foxley Wood's centre.
+ * @property {number} [minZoom=10] - Minimum permitted map zoom level.
+ * @property {number} [maxZoom=17] - Maximum permitted map zoom level.
+ * @property {number} [zoom=12] - Initial map zoom level.
+ */
+
+/**
+ * Interactive map showing a meeting point in Foxley Wood.
+ * Requires GATSBY_MAPLIBRE_API_KEY to display the live map.
+ * @param {LocationMapProps} props
+ */
 const LocationMap = ({
   pinColour = "red",
   markerLatitude = centreOfFoxleyWood.latitude,
@@ -39,11 +54,13 @@ const LocationMap = ({
           minZoom={minZoom}
           maxZoom={maxZoom}
           reuseMaps={true}
-          mapStyle={mapTilerMap}>
+          mapStyle={mapTilerMap}
+        >
           <Marker
             longitude={markerLongitude}
             latitude={markerLatitude}
-            anchor="bottom">
+            anchor="bottom"
+          >
             <MapPin color={pinColour} />
           </Marker>
           <NavigationControl />

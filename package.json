@@ -33,6 +33,8 @@
     "find-unused-deps": "depcheck",
     "storybook": "storybook dev -p 6006",
     "storybook:build": "storybook build",
+    "storybook:docs": "storybook tools docs list",
+    "storybook:docs:show": "storybook tools docs show",
     "storybook:test": "vitest run --project=storybook",
     "storybook:test:watch": "vitest --project=storybook"
   },
