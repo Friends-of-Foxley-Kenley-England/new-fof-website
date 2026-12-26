@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview.js";
+import { expect } from "storybook/test";
 import SiteFooter from "./site-footer";
 
 const meta = preview.meta({
@@ -35,4 +36,27 @@ export const Default = meta.story({
       <SiteFooter {...args} />
     </div>
   ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("contentinfo")).toBeVisible();
+
+    const links = [
+      [
+        "Visit our Facebook page (opens in new tab)",
+        "https://www.facebook.com/FriendsOfFoxley",
+      ],
+      ["Visit Gatsby website (opens in new tab)", "https://www.gatsbyjs.com"],
+      [
+        "Visit Eloise Taylor's GitHub profile (opens in new tab)",
+        "https://github.com/eloisetaylor5693",
+      ],
+    ];
+
+    for (const [name, href] of links) {
+      const link = canvas.getByRole("link", { name });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", href);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  },
 });

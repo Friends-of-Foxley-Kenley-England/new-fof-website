@@ -35,6 +35,15 @@ export const Default = meta.story({
   globals: {
     viewport: { value: "ipad12p", isRotated: false },
   },
+  play: async ({ canvas, args }) => {
+    await expect(canvas.getByRole("navigation")).toBeVisible();
+
+    for (const { name, link: href } of args.menuLinks) {
+      const link = canvas.getByRole("link", { name, exact: true });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", href);
+    }
+  },
 });
 
 /** View the story in canvas (select the story in the left panel).  It doesn't render correctly in docs view */
@@ -53,6 +62,9 @@ export const SmallerScreens = meta.story({
     await userEvent.click(toggle);
     await expect(menu).toBeChecked();
     await expect(homeLink).toBeVisible();
+    await expect(
+      canvas.getByRole("link", { name: "Home", exact: true }),
+    ).toHaveAttribute("href", "/");
     await userEvent.click(toggle);
     await expect(menu).not.toBeChecked();
     await expect(homeLink).not.toBeVisible();

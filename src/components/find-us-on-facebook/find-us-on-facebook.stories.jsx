@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview.js";
+import { expect } from "storybook/test";
 import FindUsOnFacebook from "./find-us-on-facebook";
 import "../../style.variables.css";
 
@@ -15,6 +16,22 @@ const meta = preview.meta({
       control: "boolean",
       description: "Use white version of Facebook logo",
     },
+  },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", {
+      name: "Visit our Facebook page (opens in new tab)",
+    });
+
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute(
+      "href",
+      "https://www.facebook.com/FriendsOfFoxley",
+    );
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(
+      canvas.getByRole("img", { name: "find us on facebook" }),
+    ).toBeVisible();
   },
 });
 

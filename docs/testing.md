@@ -48,6 +48,11 @@ You can also run tests from Storybook's testing widget.
   lightweight Vite aliases to avoid loading Gatsby's server runtime.
 - Import interaction helpers such as `expect` and `fn` from `storybook/test`.
   Define explicit `fn()` callback args when a story needs action spies.
+- Browser assertions cover desktop navigation destinations, the mobile menu,
+  external-link keyboard focus and custom labels, both Facebook graphics,
+  footer links, and what3words addresses with and without descriptions. Link
+  checks verify accessible names, destinations, and new-tab attributes without
+  navigating to external sites.
 - Accessibility defaults to `a11y.test: "todo"`: violations appear in test
   results but do not fail the run. SiteHeader, SiteFooter, ExternalLink,
   FindUsOnFacebook, and What3wordsAddress override this with `"error"`, so their
