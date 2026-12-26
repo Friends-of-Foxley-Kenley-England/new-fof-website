@@ -1,9 +1,10 @@
+import preview from "../../../.storybook/preview.js";
 import MapLoadingState from "./map-loading-state";
 
-export default {
+const meta = preview.meta({
   title: "Components/LocationMap/MapLoadingState",
   component: MapLoadingState,
   tags: ["autodocs"],
-};
+});
 
-export const Default = {};
+export const Default = meta.story({});

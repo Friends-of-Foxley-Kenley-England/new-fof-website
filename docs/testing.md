@@ -36,6 +36,13 @@ You can also run tests from Storybook's testing widget.
   no manual `setProjectAnnotations` setup file is needed.
 - `.storybook/preview.js` shares styles, backgrounds, viewport settings, and
   accessibility checks between the UI and browser tests.
+- Stories use Storybook 11's stable CSF 4 factories. Import the shared preview
+  from `.storybook/preview.js`, create component metadata with `preview.meta`,
+  and export stories with `meta.story`. Use `Story.extend` to derive a variant
+  while inheriting its args and configuration.
+- Main and preview configuration use `defineMain` and `definePreview`.
+  Preview addons register their annotations through `addonDocs()` and
+  `addonA11y()`; the Vitest addon remains configured in main and Vitest.
 - Site metadata uses Storybook's `sb.mock` with
   `src/hooks/__mocks__/use-site-metadata.js`. Gatsby and Gatsby Image retain
   lightweight Vite aliases to avoid loading Gatsby's server runtime.
