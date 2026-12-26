@@ -30,8 +30,8 @@ jobs:
 
       - uses: bitovi/github-actions-storybook-to-github-pages@v1.0.3
         with:
-          install_command: yarn install
-          build_command: yarn storybook:build
+          install_command: node .yarn/releases/yarn-4.19.0.cjs install --immutable
+          build_command: node .yarn/releases/yarn-4.19.0.cjs storybook:build
           path: storybook-static
           checkout: false
         env:

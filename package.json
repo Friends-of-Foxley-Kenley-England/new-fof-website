@@ -36,7 +36,7 @@
     "storybook:test": "vitest run --project=storybook",
     "storybook:test:watch": "vitest --project=storybook"
   },
-  "packageManager": "yarn@3.2.0",
+  "packageManager": "yarn@4.19.0",
   "engines": {
     "node": "24.x"
   },

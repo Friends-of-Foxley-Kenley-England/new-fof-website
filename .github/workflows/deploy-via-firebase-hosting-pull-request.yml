@@ -33,11 +33,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
-          cache: "yarn"
 
-      - run: yarn install --immutable
+      - run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
 
-      - run: yarn build
+      - run: node .yarn/releases/yarn-4.19.0.cjs build
         env:
           CONTENTFUL_DELIVERY_TOKEN: "${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}"
           CONTENTFUL_SPACE_ID: "${{ secrets.CONTENTFUL_SPACE_ID }}"
