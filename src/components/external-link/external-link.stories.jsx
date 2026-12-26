@@ -6,6 +6,7 @@ const meta = preview.meta({
   component: ExternalLink,
   parameters: {
     layout: "padded",
+    a11y: { test: "error" },
   },
   tags: ["autodocs"],
   argTypes: {

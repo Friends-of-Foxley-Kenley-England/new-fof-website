@@ -7,6 +7,7 @@ const meta = preview.meta({
   component: SiteHeader,
   parameters: {
     layout: "fullscreen",
+    a11y: { test: "error" },
   },
   tags: ["autodocs"],
   argTypes: {

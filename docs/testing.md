@@ -48,8 +48,16 @@ You can also run tests from Storybook's testing widget.
   lightweight Vite aliases to avoid loading Gatsby's server runtime.
 - Import interaction helpers such as `expect` and `fn` from `storybook/test`.
   Define explicit `fn()` callback args when a story needs action spies.
-- Accessibility violations currently use `a11y.test: "todo"`: they appear in
-  test results but do not fail the run. Rendering and interaction failures do.
+- Accessibility defaults to `a11y.test: "todo"`: violations appear in test
+  results but do not fail the run. SiteHeader, SiteFooter, ExternalLink,
+  FindUsOnFacebook, and What3wordsAddress override this with `"error"`, so their
+  accessibility violations fail tests. Rendering and interaction failures
+  always fail the run.
+- Before enforcing accessibility for another component, inspect its existing
+  findings with `yarn exec storybook tools test run`. The current baseline has
+  header landmark nesting/duplication findings in the Layout stories and
+  missing main/level-one-heading findings in the SEO story; these remain
+  non-blocking rather than disabling any accessibility rules.
 - Map stories need `GATSBY_MAPLIBRE_API_KEY` to display the live map. Without
   it, the map component intentionally renders nothing.
 - Storybook 11 generates component documentation on the server using the

@@ -7,6 +7,7 @@ const meta = preview.meta({
   component: FindUsOnFacebook,
   parameters: {
     layout: "padded",
+    a11y: { test: "error" },
   },
   tags: ["autodocs"],
   argTypes: {
