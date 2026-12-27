@@ -33,16 +33,22 @@ describe("Layout", () => {
     expect(text).toBeInTheDocument();
   });
 
-  it("renders header and footer", () => {
-    const { container } = render(
-      <Layout location={{ pathname: "/" }}>
-        <p>Test content</p>
-      </Layout>,
-    );
+  it.each([false, true])(
+    "renders a single top-level header with showHeroSection=%s",
+    showHeroSection => {
+      const { container, getByRole } = render(
+        <Layout location={{ pathname: "/" }} showHeroSection={showHeroSection}>
+          <p>Test content</p>
+        </Layout>,
+      );
 
-    expect(container.querySelector("header")).toBeInTheDocument();
-    expect(container.querySelector("main")).toBeInTheDocument();
-  });
+      expect(container.querySelectorAll("header")).toHaveLength(1);
+      const banner = getByRole("banner");
+      expect(banner).toContainElement(getByRole("navigation"));
+      expect(getByRole("main")).not.toContainElement(banner);
+      expect(getByRole("contentinfo")).not.toContainElement(banner);
+    },
+  );
 
   it("renders hero section when showHeroSection is true", () => {
     const { getByRole } = render(

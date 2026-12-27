@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview.js";
+import { expect } from "storybook/test";
 import Layout from "./layout";
 
 const meta = preview.meta({
@@ -32,6 +33,16 @@ const meta = preview.meta({
       </div>
     ),
     showHeroSection: false,
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole("banner")).toHaveLength(1);
+    const banner = canvas.getByRole("banner");
+
+    await expect(banner).toBeVisible();
+    await expect(banner.querySelector("header")).toBeNull();
+    await expect(banner).toContainElement(canvas.getByRole("navigation"));
+    await expect(canvas.getByRole("main")).not.toContainElement(banner);
+    await expect(canvas.getByRole("contentinfo")).not.toContainElement(banner);
   },
 });
 

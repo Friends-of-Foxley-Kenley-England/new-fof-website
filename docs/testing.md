@@ -60,9 +60,9 @@ You can also run tests from Storybook's testing widget.
   always fail the run.
 - Before enforcing accessibility for another component, inspect its existing
   findings with `yarn exec storybook tools test run`. The current baseline has
-  header landmark nesting/duplication findings in the Layout stories and
   missing main/level-one-heading findings in the SEO story; these remain
-  non-blocking rather than disabling any accessibility rules.
+  non-blocking rather than disabling any accessibility rules. Layout stories
+  assert that the site header is a single, non-nested banner landmark.
 - Map stories need `GATSBY_MAPLIBRE_API_KEY` to display the live map. Without
   it, the map component intentionally renders nothing.
 - Storybook 11 generates component documentation on the server using the

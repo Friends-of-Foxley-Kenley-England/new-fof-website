@@ -29,12 +29,10 @@ const Layout = ({
 
   return (
     <div className={style.layout}>
-      <header>
-        <SiteHeader
-          menuLinks={data?.site?.siteMetadata?.menuLinks}
-          siteTitle={data?.site?.siteMetadata?.title}
-        />
-      </header>
+      <SiteHeader
+        menuLinks={data?.site?.siteMetadata?.menuLinks}
+        siteTitle={data?.site?.siteMetadata?.title}
+      />
 
       {showHeroSection && (
         <HeroSection title={data?.site?.siteMetadata?.title} />
@@ -44,7 +42,8 @@ const Layout = ({
         <main
           className={
             useWideLayout ? style.wideWidthWrapper : style.standardWidthWrapper
-          }>
+          }
+        >
           {children}
         </main>
       </div>
