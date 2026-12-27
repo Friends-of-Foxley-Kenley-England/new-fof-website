@@ -22,7 +22,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
           dateOfWorkday
         }
       }
-      allContentfulNews {
+      allContentfulNews(sort: { createdAt: DESC }) {
         nodes {
           slug
           createdAt
