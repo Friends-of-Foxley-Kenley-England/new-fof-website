@@ -1,5 +1,5 @@
 import preview from "../../../.storybook/preview.js";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 import Layout from "./layout";
 
 const meta = preview.meta({
@@ -80,5 +80,88 @@ export const SmallerScreenLayout = meta.story({
 export const SmallerScreenLayoutWithHeroImage = SmallerScreenLayout.extend({
   args: {
     showHeroSection: true,
+  },
+});
+
+export const ShortPage = Default.extend({
+  globals: {
+    viewport: { value: "ipad12p", isRotated: false },
+  },
+  args: {
+    children: <h1>A short page</h1>,
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const view = canvasElement.ownerDocument.defaultView;
+    const header = canvas.getByRole("banner");
+    const footer = canvas.getByRole("contentinfo");
+
+    await expect(header.getBoundingClientRect().top).toBeCloseTo(0, 0);
+    await expect(footer.getBoundingClientRect().bottom).toBeCloseTo(
+      view.innerHeight,
+      0,
+    );
+  },
+});
+
+export const LongPage = Default.extend({
+  globals: {
+    viewport: { value: "ipad12p", isRotated: false },
+  },
+  args: {
+    children: (
+      <>
+        <h1>A long page</h1>
+        {Array.from({ length: 30 }, (_, index) => (
+          <p key={index}>
+            Explore Foxley Wood, learn about its wildlife, and join our
+            volunteers to help care for the nature reserve.
+          </p>
+        ))}
+      </>
+    ),
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const document = canvasElement.ownerDocument;
+    const view = document.defaultView;
+    const header = canvas.getByRole("banner");
+    const footer = canvas.getByRole("contentinfo");
+    const initialHeaderHeight = header.getBoundingClientRect().height;
+
+    await expect(
+      view.getComputedStyle(document.documentElement).overscrollBehaviorY,
+    ).toBe("none");
+    await expect(view.getComputedStyle(document.body).overscrollBehaviorY).toBe(
+      "none",
+    );
+    await expect(document.documentElement.scrollHeight).toBeGreaterThan(
+      view.innerHeight * 2,
+    );
+
+    try {
+      view.scrollTo(0, view.innerHeight);
+      await waitFor(() => expect(view.scrollY).toBeGreaterThan(0));
+      await expect(header.getBoundingClientRect().top).toBeCloseTo(0, 0);
+      await expect(header.getBoundingClientRect().height).toBeCloseTo(
+        initialHeaderHeight,
+        0,
+      );
+
+      view.scrollTo(0, document.documentElement.scrollHeight);
+      await waitFor(() =>
+        expect(footer.getBoundingClientRect().bottom).toBeCloseTo(
+          view.innerHeight,
+          0,
+        ),
+      );
+      await expect(header.getBoundingClientRect().top).toBeCloseTo(0, 0);
+    } finally {
+      view.scrollTo(0, 0);
+    }
+  },
+});
+
+export const LongPageOnMobile = LongPage.extend({
+  globals: {
+    viewport: { value: "iphone5", isRotated: false },
   },
 });

@@ -36,7 +36,7 @@ const SiteHeader = ({ siteTitle = "", menuLinks = [] }) => {
   };
 
   return (
-    <header>
+    <header className={style.siteHeader}>
       <nav
         aria-label="Main navigation"
         className={style.navigationBar}

@@ -1,8 +1,12 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
 .navigation-bar {
   width: 100%;
   background: var(--color-dark-green);
-  position: sticky;
-  top: 0;
 }
 
 .navigation-links {
@@ -69,6 +73,10 @@
   }
   .navigation-links[data-expanded="true"] {
     display: block;
+    max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
   }
 
   /* Hiding title when hamburger menu expanded */
