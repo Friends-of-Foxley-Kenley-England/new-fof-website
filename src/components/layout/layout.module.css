@@ -18,3 +18,20 @@
 .wide-width-wrapper {
   max-width: unset;
 }
+
+.skip-link {
+  position: absolute;
+  top: var(--spacing-2);
+  left: var(--spacing-2);
+  z-index: 1000;
+  transform: translateY(calc(-100% - var(--spacing-4)));
+  background: var(--color-white);
+  color: var(--color-dark-green);
+  padding: var(--spacing-3);
+  font-weight: var(--fontWeight-bold);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--color-dark-green);
+}

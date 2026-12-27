@@ -1,5 +1,6 @@
 import React from "react";
 import { render } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import Layout from "./layout";
 
 describe("Layout", () => {
@@ -31,6 +32,22 @@ describe("Layout", () => {
 
     const text = getByText("Test content");
     expect(text).toBeInTheDocument();
+  });
+
+  it("provides a skip link that moves focus to the main content", async () => {
+    const user = userEvent.setup();
+    const { getByRole } = render(
+      <Layout location={{ pathname: "/" }}>
+        <p>Test content</p>
+      </Layout>,
+    );
+    const skipLink = getByRole("link", { name: "Skip to main content" });
+    const main = getByRole("main");
+
+    expect(skipLink).toHaveAttribute("href", `#${main.id}`);
+    expect(main).toHaveAttribute("tabindex", "-1");
+    await user.click(skipLink);
+    expect(main).toHaveFocus();
   });
 
   it.each([false, true])(

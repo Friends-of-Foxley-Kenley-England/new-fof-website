@@ -37,6 +37,7 @@ export const Default = meta.story({
   },
   play: async ({ canvas, args }) => {
     await expect(canvas.getByRole("navigation")).toBeVisible();
+    await expect(canvas.queryByRole("button")).toBeNull();
 
     for (const { name, link: href } of args.menuLinks) {
       const link = canvas.getByRole("link", { name, exact: true });
@@ -53,20 +54,64 @@ export const SmallerScreens = meta.story({
     viewport: { value: "iphone5", isRotated: false },
   },
   play: async ({ canvas, userEvent }) => {
-    const menu = canvas.getByRole("checkbox", { hidden: true });
-    const toggle = canvas.getByText("☰", { selector: "label" });
+    const toggle = canvas.getByRole("button", {
+      name: "Toggle navigation menu",
+    });
     const homeLink = canvas.getByText("Home", { selector: "a" });
 
-    await expect(menu).not.toBeChecked();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(homeLink).not.toBeVisible();
     await userEvent.click(toggle);
-    await expect(menu).toBeChecked();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(homeLink).toBeVisible();
     await expect(
       canvas.getByRole("link", { name: "Home", exact: true }),
     ).toHaveAttribute("href", "/");
     await userEvent.click(toggle);
-    await expect(menu).not.toBeChecked();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(homeLink).not.toBeVisible();
+  },
+});
+
+export const KeyboardNavigation = SmallerScreens.extend({
+  play: async ({ canvas, userEvent }) => {
+    const toggle = canvas.getByRole("button", {
+      name: "Toggle navigation menu",
+    });
+    const homeLink = canvas.getByText("Home", { selector: "a" });
+
+    await userEvent.tab();
+    await expect(toggle).toHaveFocus();
+    await userEvent.tab();
+    await expect(homeLink).not.toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(toggle).toHaveFocus();
+
+    await userEvent.keyboard("{Enter}");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(homeLink).toBeVisible();
+    await userEvent.tab();
+    await expect(homeLink).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toHaveFocus();
+    await expect(homeLink).not.toBeVisible();
+
+    await userEvent.keyboard(" ");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await userEvent.keyboard(" ");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  },
+});
+
+export const ExpandedMenu = SmallerScreens.extend({
+  play: async ({ canvas, userEvent }) => {
+    const toggle = canvas.getByRole("button", {
+      name: "Toggle navigation menu",
+    });
+
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(canvas.getByRole("link", { name: "Home" })).toBeVisible();
   },
 });

@@ -1,8 +1,3 @@
-/*
-    Styling from: 
-    https://code-boxx.com/simple-responsive-pure-css-hamburger-menu/ 
-*/
-
 .navigation-bar {
   width: 100%;
   background: var(--color-dark-green);
@@ -31,15 +26,14 @@
   background: var(--color-nav-accent);
 }
 
-/* Hide hamburger by default*/
-.navigation-bar label,
-#hamburger {
+.menu-toggle {
   display: none;
 }
 
-/* Hide checkbox - never want to the the checkbox! */
-.navigation-bar input[type="checkbox"] {
-  display: none;
+.menu-toggle:focus-visible,
+.navigation-links a:focus-visible {
+  outline: 3px solid var(--color-light-yellow);
+  outline-offset: -3px;
 }
 
 .title {
@@ -57,25 +51,28 @@
   }
 
   /* Show hamburger icon */
-  .navigation-bar label {
+  .menu-toggle {
     display: inline-block;
     color: var(--color-white);
     background: var(--color-dark-green);
-    font-style: normal;
+    border: 0;
+    cursor: pointer;
     font-size: var(--fontSize-2);
     padding: var(--spacing-2);
+    min-width: 44px;
+    min-height: 44px;
   }
 
   /* Toggle show/hide of menu */
   .navigation-links {
     display: none;
   }
-  .navigation-bar input:checked ~ .navigation-links {
+  .navigation-links[data-expanded="true"] {
     display: block;
   }
 
   /* Hiding title when hamburger menu expanded */
-  .navigation-bar input:checked ~ .title {
+  .title[data-menu-open="true"] {
     display: none;
   }
 

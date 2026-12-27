@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useStaticQuery, graphql } from "gatsby";
 import * as style from "./layout.module.css";
 import SiteHeader from "../site-header";
@@ -10,6 +11,7 @@ const Layout = ({
   showHeroSection = false,
   useWideLayout = false,
 }) => {
+  const mainRef = useRef(null);
   const data = useStaticQuery(graphql`
     query SiteTitleQuery {
       site {
@@ -29,6 +31,18 @@ const Layout = ({
 
   return (
     <div className={style.layout}>
+      <a
+        className={style.skipLink}
+        href="#main-content"
+        onClick={event => {
+          if (mainRef.current) {
+            event.preventDefault();
+            mainRef.current.focus();
+          }
+        }}
+      >
+        Skip to main content
+      </a>
       <SiteHeader
         menuLinks={data?.site?.siteMetadata?.menuLinks}
         siteTitle={data?.site?.siteMetadata?.title}
@@ -40,6 +54,9 @@ const Layout = ({
 
       <div className={style.globalWrapper} data-is-root-path={isRootPath}>
         <main
+          ref={mainRef}
+          id="main-content"
+          tabIndex={-1}
           className={
             useWideLayout ? style.wideWidthWrapper : style.standardWidthWrapper
           }
