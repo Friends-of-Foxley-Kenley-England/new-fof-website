@@ -1,5 +1,5 @@
 import preview from "../../.storybook/preview.js";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 import ResourcesPage from "../pages/resources";
 
 const resourceFiles = [
@@ -58,31 +58,58 @@ const meta = preview.meta({
       },
     },
   },
-  play: async ({ canvas, canvasElement }) => {
+  play: async ({ canvas, canvasElement, args }) => {
     const document = canvasElement.ownerDocument;
     const view = document.defaultView;
     const list = canvas.getByRole("list");
     const mainBounds = canvas.getByRole("main").getBoundingClientRect();
+    const listBounds = list.getBoundingClientRect();
 
-    // The outside markers need a 32px icon column plus space before the text.
-    await expect(
-      parseFloat(view.getComputedStyle(list).paddingInlineStart),
-    ).toBeGreaterThanOrEqual(40);
-    await expect(canvas.getAllByRole("listitem")).toHaveLength(
-      resourceFiles.length,
-    );
-
-    for (const item of canvas.getAllByRole("listitem")) {
-      await expect(view.getComputedStyle(item).listStyleImage).not.toBe("none");
-      await expect(
-        item.getBoundingClientRect().left - 40,
-      ).toBeGreaterThanOrEqual(mainBounds.left);
+    await expect(mainBounds.width).toBeLessThanOrEqual(672);
+    if (view.innerWidth <= 640) {
+      await expect(listBounds.left).toBeGreaterThanOrEqual(12);
+      await expect(listBounds.width).toBeGreaterThan(mainBounds.width);
     }
 
-    for (const resource of resourceFiles) {
+    const resources =
+      args.data.allContentfulResourcesPage.nodes[0].resourceFiles;
+
+    await expect(
+      parseFloat(view.getComputedStyle(list).paddingInlineStart),
+    ).toBe(0);
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(
+      resources.length,
+    );
+    await expect(
+      parseFloat(view.getComputedStyle(list).rowGap),
+    ).toBeGreaterThanOrEqual(24);
+
+    for (const resource of resources) {
       const link = canvas.getByRole("link", { name: resource.title });
+      const icon = link.querySelector("img");
+      const title = link.querySelector("span");
+
+      await waitFor(() => expect(icon.naturalWidth).toBeGreaterThan(0));
+      const iconBounds = icon.getBoundingClientRect();
+      const titleBounds = title.getBoundingClientRect();
+
+      await expect(iconBounds.top + iconBounds.height / 2).toBeCloseTo(
+        titleBounds.top + titleBounds.height / 2,
+        0,
+      );
+
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute("href", resource.url);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(icon).toHaveAttribute("alt", "");
+      await expect(iconBounds.left).toBeGreaterThanOrEqual(listBounds.left);
+      await expect(titleBounds.left - iconBounds.right).toBeGreaterThanOrEqual(
+        16,
+      );
+      await expect(titleBounds.right).toBeCloseTo(listBounds.right, 0);
+      await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(
+        44,
+      );
     }
 
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
@@ -100,5 +127,39 @@ export const Desktop = meta.story({
 export const Mobile = meta.story({
   globals: {
     viewport: { value: "iphone5", isRotated: false },
+  },
+});
+
+export const Tablet = meta.story({
+  globals: {
+    viewport: { value: "ipad", isRotated: false },
+  },
+});
+
+export const LongTitles = Mobile.extend({
+  args: {
+    data: {
+      allContentfulResourcesPage: {
+        nodes: [
+          {
+            title: "Resources",
+            subTitle:
+              "Surveys, management plans and documents about Foxley Wood.",
+            resourceFiles: [
+              {
+                ...resourceFiles[0],
+                title:
+                  "Plant Survey S&W hedgerows in Higher Drive Recreation Ground — detailed species records and volunteer observations, April 2024",
+              },
+              {
+                ...resourceFiles[1],
+                title:
+                  "FoxleyWoodSpeciesSurveyRecordsAndVolunteerObservationsForTheNatureReserve2024.csv",
+              },
+            ],
+          },
+        ],
+      },
+    },
   },
 });
