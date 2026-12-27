@@ -1,6 +1,6 @@
-import preview from "../../.storybook/preview.js";
+import preview from "../preview.js";
 import { expect, waitFor } from "storybook/test";
-import ResourcesPage from "../pages/resources";
+import ResourcesPage from "../../src/pages/resources";
 
 const resourceFiles = [
   {
@@ -39,6 +39,7 @@ const resourceFiles = [
 ];
 
 const meta = preview.meta({
+  title: "Pages/Resources Page",
   component: ResourcesPage,
   parameters: {
     layout: "fullscreen",
