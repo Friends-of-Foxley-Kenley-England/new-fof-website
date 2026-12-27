@@ -46,6 +46,13 @@
 
 /* [ON SMALL SCREENS] */
 @media screen and (max-width: 768px) {
+  .navigation-bar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: var(--spacing-8);
+    align-items: center;
+  }
+
   /* Show menu vertically */
   .navigation-links a {
     box-sizing: border-box;
@@ -56,20 +63,24 @@
 
   /* Show hamburger icon */
   .menu-toggle {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: var(--color-white);
     background: var(--color-dark-green);
     border: 0;
     cursor: pointer;
     font-size: var(--fontSize-2);
     padding: var(--spacing-2);
-    min-width: 44px;
+    width: 44px;
     min-height: 44px;
   }
 
   /* Toggle show/hide of menu */
   .navigation-links {
     display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .navigation-links[data-expanded="true"] {
     display: block;
@@ -88,8 +99,12 @@
     color: var(--color-white);
     margin-top: var(--spacing-0);
     margin-bottom: var(--spacing-0);
-    display: inline;
-    padding-left: var(--spacing-8);
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    padding-right: var(--spacing-2);
+    overflow-wrap: anywhere;
     font-size: var(--fontSize-2);
   }
 }
