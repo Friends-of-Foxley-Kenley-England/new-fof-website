@@ -5,6 +5,8 @@
 
 .file-item-icon {
   list-style-position: outside;
+  /* Keep the 32px markers and their spacing inside the content area. */
+  padding-inline-start: var(--spacing-10);
 }
 
 .link-text {
