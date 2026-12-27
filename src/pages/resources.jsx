@@ -1,5 +1,6 @@
 import { graphql } from "gatsby";
 import Layout from "../components/layout";
+import ExternalLink from "../components/external-link";
 import * as style from "./resources.module.css";
 import Seo from "../components/seo";
 import { GetIconForFiletype } from "../helpers/get-icon-for-filetype";
@@ -9,26 +10,26 @@ const ResourcesIndex = ({ data, location }) => {
 
   return (
     <Layout location={location}>
-      <h1>{resourcesPageData.title}</h1>
+      <div className={style.resourcesPage}>
+        <h1>{resourcesPageData.title}</h1>
 
-      <p>{resourcesPageData?.subTitle}</p>
+        <p className={style.introduction}>{resourcesPageData?.subTitle}</p>
 
-      <div className={style.fileListContainer}>
-        <ul className={style.fileItemIcon}>
+        <ul className={style.resourceList} role="list">
           {resourcesPageData?.resourceFiles?.map(resourceFile => {
             const icon = GetIconForFiletype(resourceFile.file?.contentType);
             return (
-              <li
-                className={style.linkText}
-                key={resourceFile.id}
-                style={{ listStyleImage: `url(${icon})` }}>
-                <a
-                  href={resourceFile.url}
-                  className={style.linkText}
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  {resourceFile.title}
-                </a>
+              <li key={resourceFile.id}>
+                <ExternalLink href={resourceFile.url}>
+                  <img
+                    src={icon}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className={style.fileIcon}
+                  />
+                  <span className={style.fileTitle}>{resourceFile.title}</span>
+                </ExternalLink>
               </li>
             );
           })}

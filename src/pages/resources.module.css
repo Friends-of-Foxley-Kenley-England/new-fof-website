@@ -1,35 +1,62 @@
-.file-list-container ul li {
-  padding-left: unset;
-  margin-left: unset;
+.resources-page {
+  --resource-icon-size: 1.5rem;
 }
 
-.file-item-icon {
-  list-style-position: outside;
-  /* Keep the 32px markers and their spacing inside the content area. */
-  padding-inline-start: var(--spacing-10);
+.introduction {
+  max-width: 70ch;
+  margin-bottom: var(--spacing-10);
+  line-height: var(--lineHeight-relaxed);
 }
 
-.link-text {
-  vertical-align: middle;
-  top: -15px;
-  position: relative;
+.resource-list {
+  display: grid;
+  gap: var(--spacing-6);
+  margin: 0 0 var(--spacing-8);
+  padding: 0;
+  list-style: none;
 }
 
-@-moz-document url-prefix() {
-  .link-text {
-    top: unset;
-    position: unset;
-    vertical-align: middle;
-    padding-bottom: var(--spacing-6);
+.resource-list > li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.resource-list a {
+  display: grid;
+  grid-template-columns: var(--resource-icon-size) minmax(0, 1fr);
+  column-gap: var(--spacing-4);
+  align-items: center;
+  min-height: 44px;
+  padding-block: var(--spacing-2);
+  line-height: var(--lineHeight-relaxed);
+}
+
+.file-icon {
+  display: block;
+  width: var(--resource-icon-size);
+  height: var(--resource-icon-size);
+  object-fit: contain;
+}
+
+.file-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 40rem) {
+  .resources-page {
+    /* Reduce this page's standard 20px side gutters to 12px on mobile. */
+    margin-inline: calc(-1 * var(--spacing-2));
   }
 }
 
-@media screen and (min-width: 500px) {
-  .file-list-container {
-    padding-left: var(--spacing-8);
+@media screen and (min-width: 40rem) {
+  .resources-page {
+    --resource-icon-size: 2rem;
   }
 
-  .file-list-container ul {
-    margin-left: var(--spacing-4);
+  .resource-list a {
+    column-gap: var(--spacing-5);
   }
 }
