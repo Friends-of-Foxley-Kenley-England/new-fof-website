@@ -53,11 +53,32 @@ export const SmallerScreens = meta.story({
     // 👇 Override viewport for this story
     viewport: { value: "iphone5", isRotated: false },
   },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, userEvent, args }) => {
     const toggle = canvas.getByRole("button", {
       name: "Toggle navigation menu",
     });
     const homeLink = canvas.getByText("Home", { selector: "a" });
+
+    const toggleBounds = toggle.getBoundingClientRect();
+    const iconBounds = toggle.querySelector("svg").getBoundingClientRect();
+    const titleBounds = canvas
+      .getByText(args.siteTitle)
+      .getBoundingClientRect();
+    const headerBounds = canvas.getByRole("banner").getBoundingClientRect();
+    const toggleCentre = toggleBounds.top + toggleBounds.height / 2;
+
+    await expect(iconBounds.top + iconBounds.height / 2).toBeCloseTo(
+      toggleCentre,
+      0,
+    );
+    await expect(titleBounds.top + titleBounds.height / 2).toBeCloseTo(
+      toggleCentre,
+      0,
+    );
+    await expect(headerBounds.top + headerBounds.height / 2).toBeCloseTo(
+      toggleCentre,
+      0,
+    );
 
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(homeLink).not.toBeVisible();
@@ -113,5 +134,17 @@ export const ExpandedMenu = SmallerScreens.extend({
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(canvas.getByRole("link", { name: "Home" })).toBeVisible();
+  },
+});
+
+export const WrappedTitle = SmallerScreens.extend({
+  args: {
+    siteTitle: "Friends of Foxley Wood Nature Reserve Volunteers",
+  },
+});
+
+export const Tablet = SmallerScreens.extend({
+  globals: {
+    viewport: { value: "ipad", isRotated: false },
   },
 });
