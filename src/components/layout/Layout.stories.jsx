@@ -48,6 +48,20 @@ const meta = preview.meta({
 
 export const Default = meta.story({});
 
+export const SkipToContent = Default.extend({
+  play: async ({ canvas, userEvent }) => {
+    const skipLink = canvas.getByRole("link", { name: "Skip to main content" });
+    const main = canvas.getByRole("main");
+
+    await userEvent.tab();
+    await expect(skipLink).toHaveFocus();
+    await expect(skipLink).toBeVisible();
+    await expect(skipLink).toHaveAttribute("href", `#${main.id}`);
+    await userEvent.keyboard("{Enter}");
+    await expect(main).toHaveFocus();
+  },
+});
+
 export const WithHeroImage = meta.story({
   args: {
     showHeroSection: true,

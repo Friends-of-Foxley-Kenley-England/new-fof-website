@@ -1,6 +1,5 @@
-import { memo } from "react";
+import { memo, useId, useRef, useState } from "react";
 import { Link } from "gatsby";
-import PropTypes from "prop-types";
 import * as style from "./site-header.module.css";
 
 const isActive = ({ isCurrent }) => {
@@ -23,33 +22,61 @@ const isActive = ({ isCurrent }) => {
  * Responsive site navigation with a collapsible menu on smaller screens.
  * @param {SiteHeaderProps} props
  */
-const SiteHeader = ({ siteTitle, menuLinks }) => (
-  <header>
-    <nav id="navbar" className={style.navigationBar}>
-      <label htmlFor="hamburger" aria-label="Toggle navigation menu">
-        &#9776;
-      </label>
-      <input type="checkbox" id="hamburger" aria-controls="navlinks" />
+const SiteHeader = ({ siteTitle = "", menuLinks = [] }) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuId = useId();
+  const toggleRef = useRef(null);
 
-      <div id="navlinks" className={style.navigationLinks}>
-        {menuLinks.map(link => (
-          <Link getProps={isActive} to={link.link} key={link.name}>
-            {link.name}
-          </Link>
-        ))}
-      </div>
+  const handleKeyDown = event => {
+    if (event.key === "Escape" && isMenuOpen) {
+      setIsMenuOpen(false);
+      toggleRef.current?.focus();
+      event.preventDefault();
+    }
+  };
 
-      <h3 className={style.title}>{siteTitle}</h3>
-    </nav>
-  </header>
-);
+  return (
+    <header>
+      <nav
+        aria-label="Main navigation"
+        className={style.navigationBar}
+        onKeyDown={handleKeyDown}
+      >
+        <button
+          ref={toggleRef}
+          type="button"
+          className={style.menuToggle}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMenuOpen}
+          aria-controls={menuId}
+          onClick={() => setIsMenuOpen(open => !open)}
+        >
+          <span aria-hidden="true">&#9776;</span>
+        </button>
 
-SiteHeader.propTypes = {
-  siteTitle: PropTypes.string,
-};
+        <div
+          id={menuId}
+          className={style.navigationLinks}
+          data-expanded={isMenuOpen}
+        >
+          {menuLinks.map(link => (
+            <Link
+              getProps={isActive}
+              to={link.link}
+              key={link.name}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {link.name}
+            </Link>
+          ))}
+        </div>
 
-SiteHeader.defaultProps = {
-  siteTitle: ``,
+        <p className={style.title} data-menu-open={isMenuOpen}>
+          {siteTitle}
+        </p>
+      </nav>
+    </header>
+  );
 };
 
 export default memo(SiteHeader);
