@@ -12833,7 +12833,6 @@ __metadata:
     gatsby-plugin-image: "npm:3.16.1"
     gatsby-plugin-manifest: "npm:5.17.0"
     gatsby-plugin-offline: "npm:6.16.1"
-    gatsby-plugin-react-helmet: "npm:6.16.1"
     gatsby-plugin-sharp: "npm:5.16.1"
     gatsby-plugin-sitemap: "npm:6.16.1"
     gatsby-remark-copy-linked-files: "npm:6.16.1"
@@ -12856,7 +12855,6 @@ __metadata:
     prop-types: "npm:15.8.1"
     react: "npm:18.3.1"
     react-dom: "npm:18.3.1"
-    react-helmet: "npm:6.1.0"
     react-map-gl: "npm:^8.1.0"
     sharp: "npm:^0.32.6"
     storybook: "npm:^11.1.0"
@@ -13295,18 +13293,6 @@ __metadata:
   peerDependencies:
     gatsby: ^5.0.0-next
   checksum: 10/4f7060f72eae8a002747106487fd3d3d9a41af5f6f7c476c47cf76231dc49bb5c2a422ab12cf753d0eb38de6ef8b7f9d91400667c541f12fc1324faac95db7f2
-  languageName: node
-  linkType: hard
-
-"gatsby-plugin-react-helmet@npm:6.16.1":
-  version: 6.16.1
-  resolution: "gatsby-plugin-react-helmet@npm:6.16.1"
-  dependencies:
-    "@babel/runtime": "npm:^7.20.13"
-  peerDependencies:
-    gatsby: ^5.0.0-next
-    react-helmet: ^5.1.3 || ^6.0.0
-  checksum: 10/d7c5644a0751f0d65da0e168e057c2ad4da3c4d7bfc5dcb6ad1c70dca1506d1d2df7775fbf82a06ed903a530f617f7251b9f5dbc281bf3359ea42f8d0407ac25
   languageName: node
   linkType: hard
 
@@ -19944,7 +19930,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:15.8.1, prop-types@npm:^15.7.2, prop-types@npm:^15.8.1":
+"prop-types@npm:15.8.1, prop-types@npm:^15.8.1":
   version: 15.8.1
   resolution: "prop-types@npm:15.8.1"
   dependencies:
@@ -20264,27 +20250,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-fast-compare@npm:^3.1.1":
-  version: 3.2.0
-  resolution: "react-fast-compare@npm:3.2.0"
-  checksum: 10/26ed35d425f197f04c85d572eac943d901a2713335b79483d4f3f94ee5caf97f20678f89bedd385ace9b1637890c88fc5442d732bad0871135643d9703312cd7
-  languageName: node
-  linkType: hard
-
-"react-helmet@npm:6.1.0":
-  version: 6.1.0
-  resolution: "react-helmet@npm:6.1.0"
-  dependencies:
-    object-assign: "npm:^4.1.1"
-    prop-types: "npm:^15.7.2"
-    react-fast-compare: "npm:^3.1.1"
-    react-side-effect: "npm:^2.1.0"
-  peerDependencies:
-    react: ">=16.3.0"
-  checksum: 10/eff25231384bb0a229870a0552839953a59af17f0ff5e8bca1b8c8fdf19a329e4c00c7fa2fcedc8be5d73f5c7bebb30cf9a32ea58efc7c8f726a10dba51f48a2
-  languageName: node
-  linkType: hard
-
 "react-is@npm:^16.13.1":
   version: 16.13.1
   resolution: "react-is@npm:16.13.1"
@@ -20344,15 +20309,6 @@ __metadata:
     react: 0.0.0-experimental-c8b778b7f-20220825
     webpack: ^5.59.0
   checksum: 10/63ce72dd8e4399ad835e8b3e220d458f4e44665310edf4e136919faf7f8b80bac238ce91c237c248b477466035c92de4b7bce3ad14215025f14ecb8e42ebd202
-  languageName: node
-  linkType: hard
-
-"react-side-effect@npm:^2.1.0":
-  version: 2.1.2
-  resolution: "react-side-effect@npm:2.1.2"
-  peerDependencies:
-    react: ^16.3.0 || ^17.0.0 || ^18.0.0
-  checksum: 10/8c31aaec5b383d942ff1775b12c45022239d1250d1a00a238bac3c07e0fe266c71991e2814ae16a5d9b855bcd96ba95817d48ab3f34738f0bb32036ebb1abb1a
   languageName: node
   linkType: hard
 

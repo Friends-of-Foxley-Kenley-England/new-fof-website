@@ -67,7 +67,7 @@ The site uses a hybrid content approach:
 
 - **Data Sources**: Contentful CMS integration via `gatsby-source-contentful`
 - **Image Processing**: Gatsby Image with Sharp for optimized images
-- **SEO**: React Helmet for metadata management
+- **SEO**: Gatsby Head API for metadata management
 - **PWA Features**: Offline plugin with precached critical pages
 - **Markdown**: Remark transformer with syntax highlighting via Prism
 
@@ -77,7 +77,7 @@ The site uses a hybrid content approach:
 src/
 ├── components/           # Reusable UI components
 │   ├── layout.js        # Main layout wrapper with header/footer
-│   ├── seo.js           # SEO component with React Helmet
+│   ├── seo/             # SEO component for Gatsby Head exports
 │   ├── site-header.js   # Navigation header
 │   └── hero-section.js  # Homepage hero
 ├── pages/               # Static route pages
