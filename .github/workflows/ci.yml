@@ -44,6 +44,28 @@ jobs:
       - name: Run tests
         run: node .yarn/releases/yarn-4.19.0.cjs test --coverage=true
 
+  storybook-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Node version from .nvmrc
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Install dependencies
+        run: node .yarn/releases/yarn-4.19.0.cjs install --immutable
+
+      - name: Install Chromium and system dependencies
+        run: node .yarn/releases/yarn-4.19.0.cjs playwright install --with-deps chromium
+
+      - name: Run Storybook browser tests
+        run: node .yarn/releases/yarn-4.19.0.cjs storybook:test
+
   build:
     runs-on: ubuntu-latest
     if: ${{ github.actor != 'dependabot[bot]' }}
