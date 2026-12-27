@@ -4,7 +4,10 @@ import { defineMain } from "@storybook/react-vite/node";
 const gatsbyMock = fileURLToPath(new URL("./gatsby-mock.jsx", import.meta.url));
 
 export default defineMain({
-  stories: ["../src/components/**/*.stories.@(js|jsx|ts|tsx)"],
+  stories: [
+    "../src/components/**/*.stories.@(js|jsx|ts|tsx)",
+    "./pages/**/*.stories.@(js|jsx|ts|tsx)",
+  ],
   addons: [
     "@storybook/addon-docs",
     "@storybook/addon-a11y",
