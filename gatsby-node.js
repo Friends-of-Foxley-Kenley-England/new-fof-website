@@ -11,10 +11,10 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     `./src/templates/work-day-information.jsx`,
   );
 
-  //  sorted by date
+  // Generate every detail page in date order; only listing queries are limited.
   const result = await graphql(`
     {
-      allContentfulWorkDay (sort: { dateOfWorkday: DESC }, limit: 30 ) {
+      allContentfulWorkDay(sort: { dateOfWorkday: DESC }) {
         nodes {
           slug
           createdAt
