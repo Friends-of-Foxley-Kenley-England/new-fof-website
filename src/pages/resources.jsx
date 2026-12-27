@@ -14,7 +14,7 @@ const ResourcesIndex = ({ data, location }) => {
       <p>{resourcesPageData?.subTitle}</p>
 
       <div className={style.fileListContainer}>
-        <ul className={style.fileIconItem}>
+        <ul className={style.fileItemIcon}>
           {resourcesPageData?.resourceFiles?.map(resourceFile => {
             const icon = GetIconForFiletype(resourceFile.file?.contentType);
             return (
